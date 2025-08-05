@@ -1,3 +1,5 @@
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import { useState } from "react";
 import { retornarJogos, buscarJogo, filtrarJogo } from "./services/index.js";
 import ItemJogos from "./components/ItemJogos";
@@ -45,12 +47,18 @@ function App() {
         );
         setTodosJogos(novaLista);
 
-        // Atualizar a lista de acordo com o texto de busca atual:
         if (textoBusca.trim()) {
             setListaJogos(buscarJogo(textoBusca, novaLista));
         } else {
             setListaJogos(novaLista);
         }
+
+        const jogo = novaLista.find((j) => j.id === idDoJogo);
+        toast.info(
+            jogo.favorito
+                ? `"${jogo.nome}" adicionado aos favoritos ⭐`
+                : `"${jogo.nome}" removido dos favoritos`
+        );
     };
 
     return (
@@ -204,6 +212,15 @@ function App() {
                     )}
                 </div>
                 <ScrollToTop />
+                <ToastContainer
+                    position="bottom-right"
+                    autoClose={2000}
+                    hideProgressBar={false}
+                    newestOnTop={false}
+                    closeOnClick
+                    pauseOnHover
+                    theme={isDarkMode ? "dark" : "light"}
+                />
                 <Footer />
             </div>
         </div>
