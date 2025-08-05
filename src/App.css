@@ -1,0 +1,441 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+/* Paleta de Cores */
+:root {
+    --dark-bg: #f0f0f3;
+    --card-bg: #ffffff;
+    --accent-color: #6c5ce7;
+    --text-primary: #121212;
+    --text-secondary: #4a4a4a;
+    --xbox-color: #22c55e;
+    --playstation-color: #2563eb;
+    --nintendo-color: #ef4444;
+    --favorite-color: #facc15;
+    --error-color: #f87171;
+    --border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] {
+    --dark-bg: linear-gradient(180deg, #121212 0%, #1c1c1c 100%);
+    --card-bg: #1e1e1e;
+    --text-primary: #ffffff;
+    --text-secondary: #b3b3b3;
+    --border-color: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: var(--dark-bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    letter-spacing: 0.02em;
+    line-height: 1.6;
+}
+
+.app-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.container_principal {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.container_principal h2 {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    position: relative;
+    display: inline-block;
+    background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.container_principal h2::after {
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: var(--accent-color);
+    border-radius: 2px;
+}
+.container_btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.container_btns button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.65rem 1.2rem;
+    min-width: 140px;
+    border-radius: 16px;
+    border: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    text-transform: uppercase;
+}
+
+.titulo-principal {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.75rem 1.25rem;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+}
+
+.btn:focus {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+.xbox {
+    background-color: var(--xbox-color);
+    color: white;
+}
+
+.playstation {
+    background-color: var(--playstation-color);
+    color: white;
+}
+
+.nintendo {
+    background-color: var(--nintendo-color);
+    color: white;
+}
+
+.favoritos {
+    background-color: var(--favorite-color);
+    color: #000;
+}
+
+.limpar {
+    background-color: var(--error-color);
+    color: white;
+}
+
+.botaoFavorito {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0;
+    transition: all 0.3s ease;
+}
+
+.botaoFavorito:hover {
+    color: var(--favorite-color);
+    transform: scale(1.05);
+}
+
+.botaoFavorito:hover svg {
+    transform: scale(1.2);
+}
+
+.botaoFavorito:active {
+    transform: scale(0.95);
+}
+
+.favorito {
+    border-left: 4px solid var(--favorite-color);
+    background-color: rgba(250, 204, 21, 0.1);
+}
+
+.favorito .botaoFavorito {
+    color: var(--favorite-color);
+    font-weight: 600;
+}
+
+.container_input {
+    margin-bottom: 2rem;
+    padding: 0 1rem;
+}
+
+.campo_busca {
+    display: flex;
+    align-items: center;
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 0.5rem 1rem;
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+    border: 1px solid var(--border-color);
+}
+
+.campo_busca:focus-within {
+    box-shadow: 0 4px 16px rgba(108, 92, 231, 0.4);
+}
+
+.campo_busca img {
+    width: 24px;
+    height: 24px;
+    opacity: 0.7;
+}
+
+.campo_busca input {
+    flex: 1;
+    width: 100%;
+    padding: 0.75rem;
+    border: none;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 1rem;
+    outline: none;
+}
+
+.campo_busca input::placeholder {
+    color: var(--text-secondary);
+}
+
+.container_cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+    padding: 0 1rem;
+}
+
+.mensagem_vazia {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 3rem 0;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+.mensagem_vazia span {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.mensagem_vazia p {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card-animado,
+.mensagem_vazia {
+    animation: fadeInUp 0.5s ease forwards;
+}
+
+.theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    font-weight: 600;
+    margin: 10px auto;
+    transition: all 0.3s ease;
+    background-color: var(--card-bg);
+    color: var(--text-primary);
+}
+
+.footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    background-color: var(--card-bg);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    border-top: 1px solid var(--border-color);
+    margin-top: 3rem;
+}
+
+.footer a {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.3s ease;
+}
+
+.footer a:hover {
+    color: var(--text-primary);
+}
+
+.linkIcon {
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+.container_btns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.linha-plataformas,
+.linha-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.linha-plataformas .btn,
+.linha-acoes .btn {
+    flex: 1 1 150px;
+    max-width: 200px;
+    justify-content: center;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .container_btns {
+        gap: 8px;
+    }
+
+    .btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+
+    .container_cards {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 600px) {
+    .container_btns {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .container_btns button {
+        width: 80%;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .linha-plataformas,
+    .linha-acoes {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .linha-plataformas .btn,
+    .linha-acoes .btn {
+        flex: 1 1 45%;
+        max-width: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .app-wrapper {
+        padding: 1rem 0.5rem;
+    }
+
+    .container_principal h2 {
+        font-size: 1.5rem;
+    }
+
+    .container_btns {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .campo_busca {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .container_cards {
+        padding: 0 0.5rem;
+        gap: 1rem;
+    }
+
+    .card {
+        padding: 1rem;
+        font-size: 0.9rem;
+    }
+
+    .card h3 {
+        font-size: 1.1rem;
+    }
+
+    .card p {
+        font-size: 0.85rem;
+    }
+
+    .botaoFavorito {
+        font-size: 0.85rem;
+    }
+}
