@@ -2,6 +2,12 @@
 
 Este é um catálogo interativo de jogos desenvolvido com **React** e **Vite**, permitindo que você filtre jogos por plataforma (Xbox, PlayStation, Nintendo), pesquise por nome e marque seus favoritos. A aplicação oferece **modo claro/escuro**, feedback visual e uma interface moderna e responsiva.
 
+### 🔗 Acesse agora:
+
+👉 [gamelist-lista-jogos.netlify.app](https://gamelist-lista-jogos.netlify.app/)
+
+---
+
 ## ✨ Funcionalidades
 
 -   🎮 Listagem de jogos com plataforma e logo correspondente
